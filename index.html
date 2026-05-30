@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEL Mock Test — Bowen University</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy2: #162a50;
+    --gold: #c9943a;
+    --gold-light: #f0c96e;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e0d8;
+    --green-bg: #ecfdf5; --green-bd: #10b981; --green-tx: #065f46;
+    --red-bg: #fef2f2;   --red-bd: #ef4444;   --red-tx: #991b1b;
+    --blue-bg: #eff6ff;  --blue-bd: #3b82f6;  --blue-tx: #1e40af;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0 1.5rem;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+  .header-inner {
+    max-width: 860px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-badge {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--gold); display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 15px; color: var(--navy); font-weight: 700;
+  }
+  .logo-text { font-size: 14px; font-weight: 600; color: var(--white); letter-spacing: 0.3px; }
+  .logo-sub { font-size: 11px; color: rgba(255,255,255,0.5); }
+  #header-progress { font-size: 12px; color: rgba(255,255,255,0.6); display: none; }
+
+  /* ── MAIN WRAPPER ── */
+  .main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── LANDING ── */
+  #screen-landing { animation: fadeUp .5s ease both; }
+  .hero {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 3rem 2.5rem 2.5rem;
+    color: var(--white);
+    position: relative; overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,148,58,0.18) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.2; color: var(--white); margin-bottom: .8rem;
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero-desc { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.7; max-width: 520px; margin-bottom: 2rem; }
+  .hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .hero-stat { }
+  .hero-stat-num { font-size: 28px; font-weight: 700; color: var(--gold-light); font-family: 'Playfair Display', serif; }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+  .chip {
+    padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;
+    border: 1.5px solid; cursor: default;
+  }
+  .chip-l { background: #eef2ff; border-color: #6366f1; color: #3730a3; }
+  .chip-s { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+  .chip-c { background: #fff7ed; border-color: #f97316; color: #7c2d12; }
+  .chip-m { background: #eff6ff; border-color: #3b82f6; color: #1e40af; }
+  .chip-w { background: #fdf4ff; border-color: #a855f7; color: #6b21a8; }
+
+  .config-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .config-card h3 { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.2rem; }
+  .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 500px) { .config-grid { grid-template-columns: 1fr; } }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+  .field select {
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+    cursor: pointer;
+  }
+  .field select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,148,58,0.15); }
+
+  .btn-start {
+    width: 100%; padding: 15px; border-radius: 12px;
+    background: var(--navy); color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600;
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background .2s, transform .1s;
+    margin-top: .5rem;
+  }
+  .btn-start:hover { background: var(--navy2); }
+  .btn-start:active { transform: scale(0.99); }
+  .btn-start svg { width: 20px; height: 20px; }
+
+  /* ── QUIZ SCREEN ── */
+  #screen-quiz { display: none; }
+  .quiz-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem; flex-wrap: wrap; gap: .5rem;
+  }
+  .qnum { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .score-live {
+    font-size: 13px; font-weight: 600;
+    background: var(--navy); color: var(--gold-light);
+    padding: 4px 12px; border-radius: 100px;
+  }
+  .timer {
+    font-size: 13px; font-weight: 600;
+    padding: 4px 12px; border-radius: 100px;
+    background: #f3f4f6; color: var(--text);
+    font-variant-numeric: tabular-nums;
+    transition: background .3s, color .3s;
+  }
+  .timer.urgent { background: var(--red-bg); color: var(--red-tx); }
+
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 3px; transition: width .4s cubic-bezier(.4,0,.2,1); }
+  .progress-label { font-size: 11px; color: var(--muted); margin-top: 5px; text-align: right; }
+
+  .question-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 2rem;
+    margin-bottom: 1.25rem;
+    animation: fadeUp .3s ease both;
+  }
+  .q-topic-badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 100px; margin-bottom: 1rem;
+  }
+  .q-text { font-size: 17px; font-weight: 500; line-height: 1.65; color: var(--text); margin-bottom: 1.5rem; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    padding: 13px 18px; border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--cream); text-align: left;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    cursor: pointer; transition: border-color .15s, background .15s, transform .1s;
+    display: flex; align-items: flex-start; gap: 12px; line-height: 1.5;
+  }
+  .option-letter {
+    min-width: 26px; height: 26px; border-radius: 8px;
+    background: var(--border); color: var(--muted);
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background .15s, color .15s;
+  }
+  .option:hover:not(.locked) { border-color: var(--gold); background: #fffbf3; }
+  .option:hover:not(.locked) .option-letter { background: var(--gold); color: var(--navy); }
+  .option:active:not(.locked) { transform: scale(0.99); }
+
+  .option.correct { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+  .option.correct .option-letter { background: var(--green-bd); color: #fff; }
+  .option.wrong { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-tx); }
+  .option.wrong .option-letter { background: var(--red-bd); color: #fff; }
+  .option.reveal { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+  .option.reveal .option-letter { background: var(--green-bd); color: #fff; }
+  .option.locked { cursor: default; }
+
+  .explanation {
+    display: none; margin-top: 1.25rem;
+    padding: 14px 16px; border-radius: 12px;
+    background: var(--blue-bg); border-left: 3px solid var(--blue-bd);
+    font-size: 13px; color: var(--blue-tx); line-height: 1.7;
+  }
+
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .btn-skip {
+    padding: 11px 20px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--muted);
+    cursor: pointer; transition: border-color .15s;
+  }
+  .btn-skip:hover { border-color: var(--text); color: var(--text); }
+  .btn-next {
+    display: none; padding: 11px 24px; border-radius: 10px;
+    background: var(--navy); color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    border: none; cursor: pointer; transition: background .15s;
+  }
+  .btn-next:hover { background: var(--navy2); }
+
+  /* ── RESULTS ── */
+  #screen-results { display: none; animation: fadeUp .5s ease both; }
+  .results-hero {
+    background: var(--navy); border-radius: 20px;
+    padding: 2.5rem; text-align: center; color: var(--white); margin-bottom: 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .results-hero::before {
+    content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,148,58,0.15) 0%, transparent 60%);
+  }
+  .result-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: .5rem; }
+  .result-pct { font-family: 'Playfair Display', serif; font-size: 72px; color: var(--gold-light); line-height: 1; }
+  .result-fraction { font-size: 16px; color: rgba(255,255,255,0.6); margin: .5rem 0 1.25rem; }
+  .grade-pill {
+    display: inline-block; padding: 6px 20px; border-radius: 100px;
+    font-size: 14px; font-weight: 600;
+  }
+  .grade-pass { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+  .grade-fail { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+
+  .breakdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .breakdown-card {
+    background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 1rem;
+  }
+  .bd-topic { font-size: 11px; font-weight: 600; margin-bottom: 6px; }
+  .bd-score { font-size: 22px; font-weight: 700; color: var(--text); }
+  .bd-pct { font-size: 12px; color: var(--muted); }
+
+  .results-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+  .btn-retry { padding: 12px 28px; border-radius: 11px; background: var(--navy); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; border: none; cursor: pointer; }
+  .btn-retry:hover { background: var(--navy2); }
+  .btn-reset { padding: 12px 24px; border-radius: 11px; background: var(--white); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; border: 1.5px solid var(--border); cursor: pointer; }
+  .btn-reset:hover { border-color: var(--text); }
+
+  .review-section h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 1rem; }
+  .review-item { padding: 12px 16px; border-radius: 12px; margin-bottom: 8px; background: var(--white); border: 1.5px solid var(--border); border-left: 4px solid; }
+  .review-item.r-correct { border-left-color: var(--green-bd); }
+  .review-item.r-wrong { border-left-color: var(--red-bd); }
+  .review-q { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .review-a { font-size: 12px; color: var(--muted); }
+  .review-a strong { color: var(--green-tx); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    text-align: center; padding: 2rem 1rem;
+    font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border); margin-top: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2rem 1.5rem; }
+    .question-card { padding: 1.5rem; }
+    .hero-stats { gap: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-badge">B</div>
+      <div>
+        <div class="logo-text">Bowen University</div>
+        <div class="logo-sub">GEL 301 &amp; GEL 304 · Mock Test</div>
+      </div>
+    </div>
+    <div id="header-progress"></div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ── LANDING ── -->
+  <div id="screen-landing">
+    <div class="hero">
+      <div class="hero-eyebrow">Godliness · Excellence · Leadership</div>
+      <h1>GEL <span>Mock Test</span></h1>
+      <p class="hero-desc">Test your knowledge across all GEL topics before your exams. 100 questions drawn directly from your course materials.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">100</div><div class="hero-stat-label">Questions</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Topics</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">70%</div><div class="hero-stat-label">Pass mark</div></div>
+      </div>
+    </div>
+
+    <div class="topic-chips">
+      <span class="chip chip-l">📚 Leadership (26 Qs)</span>
+      <span class="chip chip-s">🧘 Stress Management (22 Qs)</span>
+      <span class="chip chip-c">⚖️ Conflict Resolution (20 Qs)</span>
+      <span class="chip chip-m">🎯 Team Motivation (17 Qs)</span>
+      <span class="chip chip-w">✍️ Academic Writing (15 Qs)</span>
+    </div>
+
+    <div class="config-card">
+      <h3>Configure your test</h3>
+      <div class="config-grid">
+        <div class="field">
+          <label>Topic</label>
+          <select id="cfg-topic">
+            <option value="all">All topics — full 100 Qs</option>
+            <option value="leadership">Leadership</option>
+            <option value="stress">Stress Management</option>
+            <option value="conflict">Conflict Resolution</option>
+            <option value="motivation">Team Motivation &amp; Delegation</option>
+            <option value="writing">Academic Writing</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>No. of questions</label>
+          <select id="cfg-count">
+            <option value="10">10 questions</option>
+            <option value="20">20 questions</option>
+            <option value="40">40 questions</option>
+            <option value="100" selected>All 100 questions</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Timer per question</label>
+          <select id="cfg-timer">
+            <option value="0">No timer</option>
+            <option value="30">30 seconds</option>
+            <option value="60" selected>60 seconds</option>
+            <option value="90">90 seconds</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Question order</label>
+          <select id="cfg-order">
+            <option value="random" selected>Randomised</option>
+            <option value="fixed">Fixed order</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Start Mock Test
+    </button>
+  </div>
+
+  <!-- ── QUIZ ── -->
+  <div id="screen-quiz">
+    <div class="quiz-topbar">
+      <span class="qnum" id="qnum">Question 1 of 20</span>
+      <span class="score-live" id="score-live">Score: 0</span>
+      <span class="timer" id="timer" style="display:none"></span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="progress-label" id="progress-label">0% complete</div>
+    </div>
+    <div class="question-card" id="question-card">
+      <!-- injected -->
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-skip" onclick="skipQ()">Skip →</button>
+      <button class="btn-next" id="btn-next" onclick="nextQ()">Next question →</button>
+    </div>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <div id="screen-results">
+    <div class="results-hero">
+      <div class="result-label">Your result</div>
+      <div class="result-pct" id="res-pct">0%</div>
+      <div class="result-fraction" id="res-fraction">0 / 0 correct</div>
+      <div class="grade-pill" id="res-grade">Pass</div>
+    </div>
+    <div class="breakdown-grid" id="breakdown-grid"></div>
+    <div class="results-actions">
+      <button class="btn-retry" onclick="retryQuiz()">↺ Retry same settings</button>
+      <button class="btn-reset" onclick="goHome()">⚙ Change settings</button>
+    </div>
+    <div class="review-section">
+      <h3>Answer review</h3>
+      <div id="review-list"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Bowen University · GEL 301 &amp; GEL 304 · Study Tool &nbsp;·&nbsp; Pass mark: 70%
+</footer>
+
+<script>
+const Q = [
+  // ── LEADERSHIP (26) ──
+  {t:'leadership',q:'According to Maxwell\'s 360-degree leadership, where is the best position to lead?',o:['At the top','From the bottom','From the middle','From outside the organization'],a:2,e:'Maxwell argues 99% of all leadership is exercised in the middle of an organization, not from the top.'},
+  {t:'leadership',q:'Which of these is NOT a quality of 360-degree leaders?',o:['Adaptability','Resourcefulness','Authoritarianism','Discernment'],a:2,e:'360-degree leader qualities include adaptability, discernment, security, service, maturity, resourcefulness, and communication — not authoritarianism.'},
+  {t:'leadership',q:'What does "Leading Up" mean in 360-degree leadership?',o:['Promoting subordinates','Improving your own skills','Influencing your boss/superiors','Getting a pay raise'],a:2,e:'Leading Up means influencing the person you report to — doing what others won\'t, knowing when to push back and when to back off.'},
+  {t:'leadership',q:'In the Leadership Theory table, which style matches "High competence + High commitment"?',o:['Directive (Telling)','Coaching (Selling)','Supportive (Participating)','Delegatory (Observing)'],a:3,e:'The Delegatory/Observing style is for followers with high competence and high commitment — they are able and willing.'},
+  {t:'leadership',q:'Which is a MYTH about leading from the middle?',o:['You can influence your peers','Leading across lets the best ideas win','You can\'t lead if you\'re not at the top','Leading up requires knowing when to back off'],a:2,e:'The Position Myth: "I can\'t lead if I am not at the top." Maxwell identifies 7 such myths about middle leadership.'},
+  {t:'leadership',q:'The legitimate source of leadership according to the biblical perspective is:',o:['Personal charisma','Academic excellence','God / following Jesus Christ','Democratic election'],a:2,e:'The legitimacy of leadership derives from God and specifically from following Jesus Christ (John 17:18-20).'},
+  {t:'leadership',q:'What percentage does Maxwell assign to "Self Leadership" in the 360-degree compass?',o:['5%','20%','25%','50%'],a:3,e:'Self Leadership accounts for 50% in Maxwell\'s compass — leading yourself comes first.'},
+  {t:'leadership',q:'What does "Leading Across" (Lateral Leadership) mean?',o:['Giving orders to peers','Completing peers and letting best ideas win','Reporting to your supervisor','Hiring and firing staff'],a:1,e:'Leading Across means working alongside peers collaboratively, letting the best ideas win, and maintaining credibility and mutual respect.'},
+  {t:'leadership',q:'Which secular leadership theory examines personality traits of good leaders?',o:['Behaviour Theory','Contingency Theory','Trait Theory','Power and Influence Theory'],a:2,e:'Trait Theories examine the types of persons who make good leaders — integrity, empathy, assertiveness, communication skills, decision making.'},
+  {t:'leadership',q:'The Coaching (Selling) leadership style is best suited for followers who are:',o:['High competence, high commitment','Low competence, low commitment','Some competence, variable motivation','High competence, low motivation'],a:2,e:'Coaching/Selling addresses followers with some competence but variable commitment — unable but willing or motivated.'},
+  {t:'leadership',q:'According to the materials, leadership equals:',o:['Authority','Influence','Position','Seniority'],a:1,e:'LEADERSHIP = INFLUENCE — the ability to obtain followers and influence others to understand and agree about what needs to be done.'},
+  {t:'leadership',q:'Which is a misconception about leadership?',o:['Leadership is developed','Age automatically makes you a leader','Leaders need followers','Leadership requires influence'],a:1,e:'"Age or work experience will automatically make me a leader" is listed as a misconception. Leadership is developed, not given by age.'},
+  {t:'leadership',q:'What does the "R" in the LEADERSHIP acronym stand for?',o:['Responsible','Resilient','Reasonable','Resourceful'],a:1,e:'R = RESILIENT in the LEADERSHIP acronym from the "Developing the Leader Within You" presentation.'},
+  {t:'leadership',q:'What does the "H" in the LEADERSHIP acronym stand for?',o:['Honest','Helpful','Humble','Hardworking'],a:2,e:'H = HUMBLE in the LEADERSHIP acronym from the "Developing the Leader Within You" presentation.'},
+  {t:'leadership',q:'Which leadership style adheres to strict guidelines and tells subordinates what to do?',o:['Transformational','Democratic','Servant','Autocratic'],a:3,e:'The Autocratic leader adheres to strict guidelines and tells subordinates what to do.'},
+  {t:'leadership',q:'Transformational leaders are primarily described as:',o:['Focused on maintaining the status quo','Change-oriented, inspiring vision and motivation','Strictly task-oriented and autocratic','Focused on rules and procedures'],a:1,e:'Transformational leaders are change-oriented, create visions, and guide through inspiration and motivation — usually charismatic.'},
+  {t:'leadership',q:'The Situational Leadership style is best described as:',o:['Always democratic','Flexible and adaptive to the situation','Always autocratic','Based only on seniority'],a:1,e:'Situational leaders are "flexible and must adapt themselves according to the situation" — Hersey and Blanchard.'},
+  {t:'leadership',q:'Biblical leadership is NOT about:',o:['Serving and influencing others','Being in relationship with God','Being the head or occupying a top position','Responsible stewardship'],a:2,e:'Biblical leadership is NOT about being the head, being bossy, being in control, being served, or pursuing carnal goals.'},
+  {t:'leadership',q:'Which Malawian proverb is quoted in the leadership materials?',o:['"A leader without followers is no leader"','"He who thinks he is leading and has no one following him is just taking a walk"','"Leadership is service"','"Power corrupts"'],a:1,e:'"He who thinks he is leading and has no one following him, is just taking a walk" — a Malawian proverb.'},
+  {t:'leadership',q:'In the 5 Stages of Influence, at the highest stage people follow you because:',o:['You hold a title','Of what you have done for the organization','Of who you are and what you represent','You have seniority'],a:2,e:'At the highest stage, people follow because of who you are and what you represent — character and personhood.'},
+  {t:'leadership',q:'Genesis 2:15 illustrates leadership as:',o:['God\'s creation of animals','Leadership as stewardship — dressing and keeping the garden','The fall of Adam','The power of prayer'],a:1,e:'Gen 2:15 — "The LORD God put him into the garden to dress it and keep it" — illustrates leadership as responsible stewardship.'},
+  {t:'leadership',q:'The "Destination Myth" of middle leadership is:',o:['"I can\'t lead if I\'m not at the top"','"When I get to the top, then I\'ll learn to lead"','"If I were at the top, people would follow me"','"I can\'t reach my potential if I\'m not the top leader"'],a:1,e:'The Destination Myth: "When I get to the top, then I\'ll learn to lead" — one of Maxwell\'s 7 myths about middle leadership.'},
+  {t:'leadership',q:'In servant leadership, Jesus taught that the greatest among his followers should:',o:['Occupy the highest seat','Become like the youngest and like one who serves','Command others to serve','Seek authority first'],a:1,e:'Luke 22:26 — "The greatest among you should become like the youngest, and the one who leads should become like the one who serves."'},
+  {t:'leadership',q:'Which scholar is the source of the 360-degree leadership concept?',o:['Paul Hersey','Stephen Covey','John C. Maxwell','Kenneth Blanchard'],a:2,e:'John C. Maxwell (2005; 2011): "The 360° Leader: Developing your influence from anywhere in the organization."'},
+  {t:'leadership',q:'What does the "What are the 4 I\'s" of transformational leaders include?',o:['Initiative, Intellect, Integrity, Insight','Idealized influence, Inspirational motivation, Intellectual stimulation, Individualized consideration','Innovation, Integration, Inclusion, Impact','Intelligence, Influence, Integrity, Implementation'],a:1,e:'The 4 I\'s of transformational leaders are: Idealized Influence, Inspirational Motivation, Intellectual Stimulation, and Individualized Consideration.'},
+  {t:'leadership',q:'What does the "I" in the LEADERSHIP acronym stand for?',o:['Innovation','Influence','Integrity / Intelligent','Independence'],a:2,e:'I = INTEGRITY / INTELLIGENT in the LEADERSHIP acronym from the "Developing the Leader Within You" presentation.'},
+
+  // ── STRESS (22) ──
+  {t:'stress',q:'How is a stressor defined in the stress management material?',o:['A coping response to pressure','Any event or stimulus that causes an individual to experience stress','The outcome of good stress management','A sign of mental illness'],a:1,e:'A stressor is defined as any event or stimulus that causes an individual to experience stress.'},
+  {t:'stress',q:'Eustress on the stress continuum leads to:',o:['Exhaustion and illness','Boredom and frustration','Creativity, problem solving and satisfaction','Low self-esteem'],a:2,e:'Eustress is the optimal amount of stress — it promotes creativity, problem solving, change, and satisfaction.'},
+  {t:'stress',q:'Which of the following is a PHYSIOLOGICAL indicator of stress?',o:['Anxiety and fear','Inability to concentrate','Increased heart rate and cardiac output','Problem solving'],a:2,e:'Physiological indicators include increased heart rate, sweat production, muscle tension, and decreased urinary output.'},
+  {t:'stress',q:'"Rust Out" on the stress continuum is caused by:',o:['Over-stimulation','Boredom and under-stimulation','Burnout from overwork','Infection'],a:1,e:'Rust Out results from boredom (under-stimulation) leading to fatigue, frustration, and dissatisfaction.'},
+  {t:'stress',q:'Which quote is attributed to Thaddeus Golas in the lecture?',o:['"Stress is universal"','"What happens is not as important as how you react to what happens"','"Without stress bodies wouldn\'t react"','"A stressor is any event"'],a:1,e:'"What happens is not as important as how you react to what happens" — Thaddeus Golas.'},
+  {t:'stress',q:'Cognitive indicators of stress are best described as:',o:['Physical body responses','Emotional reactions like anger','Thinking responses such as problem solving and suppression','Social withdrawal'],a:2,e:'Cognitive indicators are thinking responses — problem solving, structuring, self-control, suppression, and fantasy.'},
+  {t:'stress',q:'Which of these is NOT a listed stress management technique?',o:['Journaling','Balanced nutrition','Ignoring the stressor','Goal setting'],a:2,e:'Ignoring the stressor is not listed. Techniques include journaling, time management, relaxation, exercise, nutrition, rest, and goal setting.'},
+  {t:'stress',q:'The contemporary model of the stress process includes:',o:['Stressor → Outcome only','Stressor → Appraisal → Coping → Outcome','Stressor → Illness → Recovery','Stressor → Burnout → Rust-Out'],a:1,e:'The contemporary model: Stressor → Appraisal → Coping → Outcome. Appraisal determines whether the stressor is a challenge or threat.'},
+  {t:'stress',q:'A "developmental stressor" differs from a "situational stressor" because:',o:['Developmental stressors are always negative','Developmental stressors occur at predictable times in life','Situational stressors only affect leaders','Situational stressors are planned'],a:1,e:'Developmental stressors occur at predictable times throughout life; situational stressors are unpredictable.'},
+  {t:'stress',q:'Which of these is an example of an INTERNAL stressor?',o:['Death of someone in the family','Pressure from peers','Admission into a new school','Feelings of depression'],a:3,e:'Internal stressors originate within a person — such as infection or feelings of depression.'},
+  {t:'stress',q:'Sweat production increasing and mouth becoming dry are classified as:',o:['Psychological','Cognitive','Physiological','Developmental'],a:2,e:'These are physiological indicators of stress — physical body responses triggered by the stress response.'},
+  {t:'stress',q:'"Burnout" (Distress) is caused by:',o:['Boredom','Over-stimulation, exhaustion, and ineffective problem solving','Optimal stress levels','Spiritual disengagement'],a:1,e:'Burnout results from over-stimulation, leading to ineffective problem solving, exhaustion, illness, and low self-esteem.'},
+  {t:'stress',q:'Which of these is a potential trigger of stress?',o:['Regular exercise','Balanced nutrition','Relocation','Journaling'],a:2,e:'Relocation is listed as a potential source/trigger of stress, alongside major life changes, financial constraints, and job changes.'},
+  {t:'stress',q:'When managing stress as a leader, the materials suggest:',o:['Doing everything alone','Delegating responsibility and authority','Avoiding difficult conversations','Suppressing all emotions'],a:1,e:'Stress management for leaders includes delegating responsibility and authority, trusting people, and an attitude of gratitude.'},
+  {t:'stress',q:'Stress management begins with:',o:['Seeing a therapist immediately','Recognizing the stress and understanding where it is coming from','Eliminating all responsibilities','Taking medication'],a:1,e:'Handling stress depends on recognizing the stress and understanding where it is coming from before choosing management options.'},
+  {t:'stress',q:'Seeing a stressor as a challenge (rather than a threat) leads to:',o:['High stress','Low stress','Burnout','Rust-out'],a:1,e:'Seeing a stressor as a challenge → Low Stress. Seeing it as a threat → High Stress (from the Appraisal of Stressors model).'},
+  {t:'stress',q:'Which of these is NOT a physiological indicator of stress?',o:['Muscle tension increases','Urinary output decreases','Rate of respiration increases','Concentration improves'],a:3,e:'Improved concentration is not a physiological stress indicator. Stress increases heart rate, sweating, muscle tension, and decreases urinary output.'},
+  {t:'stress',q:'A positive situational stressor example from the materials is:',o:['Death of a family member','Divorce','Birth of a child','Financial constraints'],a:2,e:'The birth of a child is listed as an example of a positive situational stressor — situational stress can be positive or negative.'},
+  {t:'stress',q:'Which approach involves writing about your experiences to manage stress?',o:['Counseling therapy','Suppression','Journaling','Fantasy'],a:2,e:'Journaling is listed as a stress management technique — writing about experiences helps process emotions and manage stress.'},
+  {t:'stress',q:'The lecturer for Stress Management at Bowen University is:',o:['Prof. Garba','Matthew Idowu Olatubi','Dr. Olu','Prof. Akinniyi'],a:1,e:'The Stress Management lecture is delivered by Matthew Idowu Olatubi as shown on the first slide.'},
+  {t:'stress',q:'"Put absolute trust in God" appears in the materials under:',o:['Physiological stress indicators','How to manage stress as a leader','Cognitive coping strategies','Situational stressors'],a:1,e:'"Put absolute trust in God" is listed in "How do we manage stress — Leadership" alongside delegating authority and an attitude of gratitude.'},
+  {t:'stress',q:'The stress lecture begins by contrasting:',o:['Work and leisure','Life in Bowen versus Life after Bowen','Biblical vs secular views of stress','Internal vs external stressors'],a:1,e:'The opening slides contrast "Life in Bowen" with "Life after Bowen" — contextualising stress for university students.'},
+
+  // ── CONFLICT (20) ──
+  {t:'conflict',q:'What distinguishes mediation from arbitration?',o:['In mediation the third party decides','In arbitration the arbitrator makes a binding award; in mediation the third party helps parties reach their own agreement','Mediation is for criminal cases only','Arbitration is always free of charge'],a:1,e:'In mediation, the neutral third party does NOT decide. In arbitration, the arbitrator renders a binding award.'},
+  {t:'conflict',q:'In negotiation, parties reach agreement through:',o:['A judge\'s ruling','Concessions and dialogue between the parties','A binding arbitral award','A government mediator\'s decision'],a:1,e:'Negotiation involves the parties shifting grounds through concessions to voluntarily reach a binding agreement.'},
+  {t:'conflict',q:'Which ADR mechanism most closely resembles court proceedings?',o:['Negotiation','Mediation','Conciliation','Arbitration'],a:3,e:'Arbitration is conducted judicially — like court proceedings but without all the formalities. It produces a binding "award."'},
+  {t:'conflict',q:'An "award" in arbitration is equivalent to:',o:['A mediation suggestion','A court judgment','A negotiated concession','A lawyer\'s opinion letter'],a:1,e:'The arbitral award is synonymous to a court judgment — it is final and binding on the parties.'},
+  {t:'conflict',q:'What primary limitation of litigation led to the rise of ADR?',o:['Litigation is too fast','Formality, technicalities, expense, and rancorous outcomes','Litigation doesn\'t allow lawyers','ADR is mandatory under Nigerian law'],a:1,e:'Litigation\'s challenges — formality, technicalities, dilatory tactics, rigidity, expense, and rancorous outcomes — drove the search for ADR.'},
+  {t:'conflict',q:'A mediation agreement reached willingly and in good faith is:',o:['Valid only after court ratification','Binding between the parties','Valid for only 30 days','Enforceable only by the mediator'],a:1,e:'A mediation agreement is binding between the parties once reached willingly and in good faith — usually reduced to writing and signed.'},
+  {t:'conflict',q:'Which professional body offers arbitration certification in Nigeria?',o:['Nigerian Bar Association','Chartered Institute of Arbitrators Nigeria','National Dispute Resolution Council','Nigerian Mediation Board'],a:1,e:'The Chartered Institute of Arbitrators Nigeria (and its UK Nigeria Branch) offer arbitration certification in Nigeria.'},
+  {t:'conflict',q:'Listening is crucial in negotiation because:',o:['It intimidates the other party','It enables understanding the disagreement from the other party\'s perspective','It replaces the need for lawyers','It legally binds the other party'],a:1,e:'Listening enables one to understand the disagreement from the perspective of the other party — foundational to effective negotiation.'},
+  {t:'conflict',q:'ADR stands for:',o:['Alternative Dispute Resolution','Authorized Dispute Review','Arbitration and Dispute Resolution','Amicable Dispute Ruling'],a:0,e:'ADR = Alternative Dispute Resolution — a general term encompassing amicable conflict resolution mechanisms other than litigation.'},
+  {t:'conflict',q:'In negotiation, persuasion can involve:',o:['Threatening the other party','Using the correct title to appeal to their ego or reputation','Issuing a court order','Refusing to listen'],a:1,e:'Persuasion in negotiation includes using the correct appellation, appealing to the person\'s ego or reputation, and being courteous.'},
+  {t:'conflict',q:'Where can a party apply if dissatisfied with an arbitral award?',o:['The Supreme Court','The High Court (to set it aside)','The mediator\'s office','The arbitral tribunal only'],a:1,e:'A dissatisfied party may apply to the High Court to set aside an arbitral award.'},
+  {t:'conflict',q:'What is the role of the mediator in mediation?',o:['To make a binding decision for both parties','To help parties reach a compromise without making the decision for them','To act as a judge','To represent the weaker party'],a:1,e:'The mediator does NOT resolve the dispute — they help parties see reasons to resolve it and suggest options, but the decision rests with the parties.'},
+  {t:'conflict',q:'ADR mechanisms evolved primarily to:',o:['Replace litigation entirely','Complement and supplement litigation, especially in commercial disputes','Only handle family disputes','Handle only international disputes'],a:1,e:'ADR evolved not to displace litigation but to complement and supplement it — particularly in the commercial sphere.'},
+  {t:'conflict',q:'Which of these is NOT an ADR mechanism in the GEL 304 material?',o:['Negotiation','Mediation','Litigation','Arbitration'],a:2,e:'Litigation is the traditional court-based process that ADR was designed to complement — it is not an ADR mechanism.'},
+  {t:'conflict',q:'An arbitration agreement typically specifies:',o:['Only the names of the parties','The seat, number of arbitrators, language, governing law, and duration','Only the award amount','Only the dispute subject'],a:1,e:'An arbitration agreement covers: seat of arbitration, number and qualification of arbitrators, language, time, duration, and applicable law.'},
+  {t:'conflict',q:'What makes negotiation distinct as a conflict resolution method?',o:['A third party always decides the outcome','Parties resolve the dispute by themselves, possibly using a trained negotiator','It always requires lawyers','It results in a court judgment'],a:1,e:'Negotiation is where parties meet and dialogue to settle the dispute themselves — though they may use a trained negotiator.'},
+  {t:'conflict',q:'For negotiation to be binding, it must be shown to be:',o:['Ordered by a court','Voluntary','Witnessed by a government official','Conducted only in English'],a:1,e:'A negotiated agreement is binding between the parties once it is shown that it was voluntary.'},
+  {t:'conflict',q:'A mediator uses expert knowledge to:',o:['Impose a solution on the parties','Persuade parties to shift grounds toward a compromise','Issue a legally binding award','Represent one party in court'],a:1,e:'The mediator uses expert knowledge and persuasive skill to help disputants shift grounds to reach a compromise.'},
+  {t:'conflict',q:'Arbitration compared to litigation is:',o:['Slower and more expensive','Speedier, relatively cheap, informal, flexible, and less rancorous','More formal and rigid','Identical in process'],a:1,e:'Arbitration is speedier, relatively cheap, informal, flexible, and less rancorous compared to litigation.'},
+  {t:'conflict',q:'Which skill is essential for effective negotiation?',o:['Physical intimidation','Listening and persuasion','Legal representation','Formal writing only'],a:1,e:'Listening (to understand the other perspective) and persuasion (using correct titles, being courteous) are the key skills for effective negotiation.'},
+
+  // ── MOTIVATION (17) ──
+  {t:'motivation',q:'Motivation is defined in GEL 304 as:',o:['The leader\'s personal ambition','Needs, desires, wants or drives within individuals that moves them in a particular direction','A reward system for top performers','Delegation of tasks to subordinates'],a:1,e:'Motivation = "those needs, desires and wants or drives within an individual or followers which moves them in a particular direction."'},
+  {t:'motivation',q:'Why is motivation described as crucial for a team?',o:['It replaces the need for a leader','Passions will inevitably meet with down times and discouragement','It increases a leader\'s salary','It eliminates all conflict'],a:1,e:'Motivation is crucial because passions are bound to meet with down times — the leader must prevent discouragement and giving up.'},
+  {t:'motivation',q:'What is the FIRST step in effective delegation?',o:['Agree on a deadline','Select individuals','Define the task','Ensure accountability'],a:2,e:'Step 1 of the 7 steps of effective delegation is: Define the task — before selecting individuals or agreeing on timelines.'},
+  {t:'motivation',q:'A truly great leader according to GEL 304 is one who:',o:['Leads without motivating','Focuses only on the group\'s goal and ignores individuals','Understands members as individuals and recognizes their strengths and weaknesses','Avoids difficult team members'],a:2,e:'A truly great leader makes motivation a duty and understands members as individuals — recognizing their strengths, weaknesses, and psychological makeup.'},
+  {t:'motivation',q:'How many steps are outlined for effective delegation?',o:['4','5','7','10'],a:2,e:'The materials outline 7 steps: Define the task; Select individuals; Explain reason/purpose; Provide support; Agree on deadline; Focus on results; Ensure accountability.'},
+  {t:'motivation',q:'Step 6 in the effective delegation process is:',o:['Define the task','Agree on a deadline','Focus on results','Ensure accountability'],a:2,e:'Step 6 is "Focus on results" — after agreeing on a deadline (step 5), the leader monitors what outcomes are achieved.'},
+  {t:'motivation',q:'What personal quality must a motivating leader show even when personally struggling?',o:['Selfishness to protect personal wellbeing','Being a tower of strength and selflessness','Hiding struggles from the team','Taking extended leave'],a:1,e:'The leader must be selfless and a tower of strength to the team even during personal hard times.'},
+  {t:'motivation',q:'Which of these is NOT a step in effective delegation?',o:['Focus on results','Ensure accountability','Provide adequate support','Compete with your team'],a:3,e:'"Compete with your team members" is not listed. The 7 steps relate to defining, selecting, explaining, supporting, timing, results, and accountability.'},
+  {t:'motivation',q:'Step 4 in effective delegation is:',o:['Define the task','Agree on a deadline','Provide adequate support','Select individuals'],a:2,e:'Step 4 is "Provide adequate support" — after explaining the reason and purpose (step 3).'},
+  {t:'motivation',q:'The leader who would motivate others must be:',o:['Always cheerful','Selfless to inspire motivation even in the face of personal struggles','Strict and unemotional','Well-paid'],a:1,e:'Selflessness is named as essential — a leader who would motivate others must be selfless enough to inspire even in the face of personal struggles.'},
+  {t:'motivation',q:'What does "Ensure accountability" (step 7) mean?',o:['Punishing team members for failures','Making the leader solely responsible','Ensuring delegated persons are answerable for their assigned tasks','Ignoring results as long as the team is happy'],a:2,e:'Ensuring accountability means persons to whom tasks are delegated are answerable for the completion and quality of those tasks.'},
+  {t:'motivation',q:'What happens to team performance with motivation vs without it?',o:['Motivation has no measurable effect','With motivation performance improves; without it achieving the goal becomes difficult or impossible','Motivation only benefits the leader','Without motivation teams perform better'],a:1,e:'"With motivation a team\'s performance improves better and without it becomes difficult if not impossible to achieve the group\'s goal."'},
+  {t:'motivation',q:'Step 3 in effective delegation is:',o:['Define the task','Select individuals','Explain the reason and purpose for the task','Agree on a deadline'],a:2,e:'Step 3 is "Explain the reason and purpose for the task" — team members perform better when they understand why the task matters.'},
+  {t:'motivation',q:'Step 5 in effective delegation is:',o:['Define the task','Provide adequate support','Agree on a deadline','Focus on results'],a:2,e:'Step 5 is "Agree on a deadline" — after providing adequate support (step 4).'},
+  {t:'motivation',q:'Step 2 in effective delegation is:',o:['Define the task','Select individuals for a team','Explain the reason and purpose','Ensure accountability'],a:1,e:'Step 2 is "Select individuals for a team" — after defining the task, the leader chooses the right people.'},
+  {t:'motivation',q:'Leadership is defined in GEL 304 as:',o:['Personal enrichment','The ability to motivate a group towards the achievement of a goal','Defeating opposition','Occupying positions of authority'],a:1,e:'"If leadership is the ability to motivate a group or people towards the achievement of a goal, then motivation is an essential part."'},
+  {t:'motivation',q:'A leader who would effectively motivate must understand:',o:['Only the top performers in the group','Members as individuals — their strengths, weaknesses, and psychological makeup','Only the group\'s overall goal','Financial incentives of each member'],a:1,e:'The leader must understand members as individuals and recognize their strength and weaknesses, as well as their psychological makeup and capacity.'},
+
+  // ── WRITING (15) ──
+  {t:'writing',q:'What does CV stand for?',o:['Career Verification','Curriculum Vitae','Certified Vocation','Career Vitals'],a:1,e:'CV stands for Curriculum Vitae — a comprehensive account of personal details, education, qualifications, work experience, publications, and achievements.'},
+  {t:'writing',q:'Which of the following is NOT listed as a component of a CV?',o:['Education','Referees','Hobbies','Political affiliation'],a:3,e:'Political affiliation is not listed. CV components include personal details, education, qualifications, work experience, research, publications, hobbies, and referees.'},
+  {t:'writing',q:'A Cover Letter should open with:',o:['Your complete CV','An attractive opening that draws the reader in','A list of referees','Your academic transcript'],a:1,e:'The guidelines state the opening of a cover letter "should be attractive" — drawing the recruiter in.'},
+  {t:'writing',q:'Minutes of a meeting are:',o:['A summary of financial reports','Notes recorded during a meeting that highlight key issues, motions, and actions','A type of memo sent to employees','A formal letter to a client'],a:1,e:'Minutes are notes recorded during a meeting — they highlight key issues, motions proposed, activities to be undertaken, and decisions taken.'},
+  {t:'writing',q:'What does "AOB" stand for in minutes of a meeting?',o:['Action on Board','Any Other Business','Agenda of Business','Administrative Overview Brief'],a:1,e:'AOB = Any Other Business — a standard section at the end of meeting minutes.'},
+  {t:'writing',q:'A memo is used primarily to:',o:['Communicate with people outside the organization','Communicate with others within an organization','Replace a CV when applying for jobs','Record personal diary entries'],a:1,e:'A memo is a document used to communicate with others in an organization — not for external communication.'},
+  {t:'writing',q:'Which of these is NOT a purpose of a memo?',o:['To provide information','To identify problems','To entertain colleagues','For problem solving'],a:2,e:'The purposes of a memo are: for information, to identify problems, and for problem solving. Entertainment is not listed.'},
+  {t:'writing',q:'The header section of a memo includes:',o:['CV and references','TO, FROM, REFERENCE, DATE, SUBJECT','Agenda and AOB','Opening and closing remarks only'],a:1,e:'The memo header (Part 1) includes: TO, FROM, REFERENCE, DATE, and SUBJECT.'},
+  {t:'writing',q:'A memo should be written in what style?',o:['Long and complex with technical jargon','Short, simple, direct, clear, and unambiguous','Casual and informal without structure','Using only graphic designs and visuals'],a:1,e:'Memo writing features: address one key topic, write short and simple, use direct sentences, and use clear and unambiguous language.'},
+  {t:'writing',q:'Which of these is a common type of memo?',o:['Research paper','Policy memo (changes and new policies)','Annual report','Cover letter'],a:1,e:'Common memo types include: Policies, Instructions (Directives), Procedures (Steps), and Announcements (Information).'},
+  {t:'writing',q:'A CV should be updated:',o:['Only when applying for a job','Regularly — after every conference, seminar, or presentation','Once in your career','Only at age 30'],a:1,e:'"Update your CV regularly — after every conference, seminar, presentation, etc." — GEL 304 materials.'},
+  {t:'writing',q:'Who most typically needs a full academic-style CV?',o:['A primary school student','An academic, medical professional, lawyer, or researcher','A street vendor','A domestic worker'],a:1,e:'Academics, medicine, law, and researchers typically need a full CV.'},
+  {t:'writing',q:'Minutes of a meeting are taken by:',o:['The chairperson always','A designated member of the group','Any attendee who wishes to','An external secretary only'],a:1,e:'"Minutes are taken by designated member of the group" — not necessarily the chairperson.'},
+  {t:'writing',q:'In CV formatting, emphasis is achieved using:',o:['Colorful graphics and images','Bold, underline, and caps','Comic-style fonts','Random text sizes'],a:1,e:'"Bold, Underline and Caps for emphasis" — and "this is not a place to show your skills in graphics design."'},
+  {t:'writing',q:'A cover letter\'s final paragraph should contain:',o:['Your complete work history','Formal closing remarks','A list of all your hobbies','Detailed salary expectations'],a:1,e:'The cover letter structure ends with formal closing remarks — the standard professional conclusion.'},
+];
+
+const TOPIC_META = {
+  leadership:  {label:'Leadership',        chipCls:'chip-l', bdColor:'#6366f1'},
+  stress:      {label:'Stress Management', chipCls:'chip-s', bdColor:'#10b981'},
+  conflict:    {label:'Conflict Resolution',chipCls:'chip-c', bdColor:'#f97316'},
+  motivation:  {label:'Team Motivation',   chipCls:'chip-m', bdColor:'#3b82f6'},
+  writing:     {label:'Academic Writing',  chipCls:'chip-w', bdColor:'#a855f7'},
+};
+
+let quiz=[],cur=0,score=0,answered=false,timerI=null,timeLeft=0,timerSec=60;
+let attempts=0,allScores=[],topicTracker={};
+let lastCfg={};
+
+function startQuiz(){
+  const topic=document.getElementById('cfg-topic').value;
+  const count=parseInt(document.getElementById('cfg-count').value);
+  timerSec=parseInt(document.getElementById('cfg-timer').value);
+  const order=document.getElementById('cfg-order').value;
+  lastCfg={topic,count,timerSec,order};
+  let pool=topic==='all'?[...Q]:Q.filter(q=>q.t===topic);
+  if(order==='random') pool=pool.sort(()=>Math.random()-.5);
+  quiz=pool.slice(0,Math.min(count,pool.length));
+  cur=0;score=0;answered=false;topicTracker={};
+  show('screen-quiz');
+  renderQ();
+}
+
+function retryQuiz(){
+  const {topic,count,order}=lastCfg;
+  timerSec=lastCfg.timerSec;
+  let pool=topic==='all'?[...Q]:Q.filter(q=>q.t===topic);
+  if(order==='random') pool=pool.sort(()=>Math.random()-.5);
+  quiz=pool.slice(0,Math.min(count,pool.length));
+  cur=0;score=0;answered=false;topicTracker={};
+  show('screen-quiz');
+  renderQ();
+}
+
+function goHome(){
+  clearInterval(timerI);
+  show('screen-landing');
+  document.getElementById('header-progress').style.display='none';
+}
+
+function show(id){
+  ['screen-landing','screen-quiz','screen-results'].forEach(s=>{
+    document.getElementById(s).style.display=s===id?'block':'none';
+  });
+}
+
+function renderQ(){
+  if(cur>=quiz.length){endQuiz();return;}
+  answered=false;
+  clearInterval(timerI);
+  const q=quiz[cur];
+  const pct=Math.round((cur/quiz.length)*100);
+  document.getElementById('qnum').textContent=`Question ${cur+1} of ${quiz.length}`;
+  document.getElementById('score-live').textContent=`Score: ${score}`;
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=pct+'% complete';
+  document.getElementById('btn-next').style.display='none';
+  document.getElementById('header-progress').style.display='block';
+  document.getElementById('header-progress').textContent=`${cur+1} / ${quiz.length}`;
+  const tm=TOPIC_META[q.t];
+  document.getElementById('question-card').innerHTML=`
+    <span class="q-topic-badge ${tm.chipCls}">${tm.label}</span>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${q.o.map((o,i)=>`
+      <button class="option" onclick="pick(${i})" id="opt${i}">
+        <span class="option-letter">${String.fromCharCode(65+i)}</span>
+        <span>${o}</span>
+      </button>`).join('')}
+    </div>
+    <div class="explanation" id="expl"></div>`;
+  if(timerSec>0) startTimer();
+  else document.getElementById('timer').style.display='none';
+}
+
+function startTimer(){
+  timeLeft=timerSec;
+  const t=document.getElementById('timer');
+  t.style.display='inline-block'; t.className='timer';
+  t.textContent=`⏱ ${timeLeft}s`;
+  timerI=setInterval(()=>{
+    timeLeft--;
+    t.textContent=`⏱ ${timeLeft}s`;
+    if(timeLeft<=10) t.className='timer urgent';
+    if(timeLeft<=0){clearInterval(timerI);if(!answered)timeout();}
+  },1000);
+}
+
+function timeout(){
+  answered=true;
+  const q=quiz[cur];
+  document.querySelectorAll('.option').forEach((el,i)=>{
+    el.classList.add('locked');
+    if(i===q.a) el.classList.add('reveal');
+  });
+  const expl=document.getElementById('expl');
+  expl.style.display='block';
+  expl.innerHTML='<strong>⏰ Time\'s up!</strong> '+q.e;
+  document.getElementById('btn-next').style.display='block';
+  if(!topicTracker[q.t]) topicTracker[q.t]={c:0,tot:0};
+  topicTracker[q.t].tot++;
+}
+
+function pick(i){
+  if(answered)return;
+  answered=true; clearInterval(timerI);
+  const q=quiz[cur];
+  if(!topicTracker[q.t]) topicTracker[q.t]={c:0,tot:0};
+  topicTracker[q.t].tot++;
+  document.querySelectorAll('.option').forEach((el,idx)=>{
+    el.classList.add('locked');
+    if(idx===q.a) el.classList.add('correct');
+    else if(idx===i) el.classList.add('wrong');
+  });
+  if(i===q.a){score++;topicTracker[q.t].c++;}
+  document.getElementById('score-live').textContent=`Score: ${score}`;
+  const expl=document.getElementById('expl');
+  expl.style.display='block'; expl.textContent=q.e;
+  document.getElementById('btn-next').style.display='block';
+}
+
+function nextQ(){cur++;renderQ();}
+function skipQ(){if(!answered){cur++;renderQ();}}
+
+function endQuiz(){
+  clearInterval(timerI);
+  attempts++;
+  const pct=Math.round((score/quiz.length)*100);
+  allScores.push(pct);
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-fraction').textContent=`${score} of ${quiz.length} correct`;
+  const gEl=document.getElementById('res-grade');
+  if(pct>=70){gEl.textContent='✓ Pass';gEl.className='grade-pill grade-pass';}
+  else{gEl.textContent='✗ Below Pass Mark';gEl.className='grade-pill grade-fail';}
+  const bd=document.getElementById('breakdown-grid');
+  bd.innerHTML=Object.entries(topicTracker).map(([t,s])=>{
+    const p=Math.round((s.c/s.tot)*100);
+    const tm=TOPIC_META[t];
+    return `<div class="breakdown-card">
+      <div class="bd-topic"><span class="chip ${tm.chipCls}" style="padding:3px 10px;">${tm.label}</span></div>
+      <div class="bd-score">${s.c}/${s.tot}</div>
+      <div class="bd-pct">${p}% — ${p>=70?'✓ Good':'✗ Revise'}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('review-list').innerHTML=quiz.map((q,i)=>{
+    return `<div class="review-item">
+      <div class="review-q">${i+1}. ${q.q}</div>
+      <div class="review-a">Correct answer: <strong>${q.o[q.a]}</strong></div>
+    </div>`;
+  }).join('');
+  document.getElementById('header-progress').style.display='none';
+  show('screen-results');
+}
+</script>
+</body>
+</html>
